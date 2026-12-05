@@ -263,8 +263,10 @@ MedFM-Bench/
 │   ├── config.yaml                 # Experiment configuration
 │   └── splits/
 │       └── brats_seed42.json       # Fixed patient-level partition
+├── notebooks/
+│   └── MedFM_Bench_Colab.ipynb     # Separated-cell, direct-download Colab workflow
 ├── scripts/
-│   ├── train.py                    # Preflight and training entry point
+│   ├── train.py                    # Preflight, training, and checkpoint resume
 │   ├── audit_patch_sampling.py
 │   ├── validate_dataset.py
 │   └── test_*.py                   # Data, training, and inference checks
