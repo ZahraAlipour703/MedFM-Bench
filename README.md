@@ -1,5 +1,7 @@
 # MedFM-Bench
 
+[![Open in Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ZahraAlipour703/MedFM-Bench/blob/master/notebooks/MedFM_Bench_Colab.ipynb)
+
 **An experimental framework for reproducible 3D medical image segmentation.**
 
 MedFM-Bench is a research codebase being developed toward systematic evaluation of medical imaging models. The current implementation establishes a 3D brain-tumour segmentation pipeline using the **Medical Segmentation Decathlon (MSD), Task01_BrainTumour** dataset.
@@ -120,6 +122,39 @@ The validation score used for model selection is the mean of the WT, TC, and ET 
 
 The current training loop evaluates the **validation partition**. The 49-patient internal test partition is reserved and is not used for training or model selection.
 
+## Google Colab workflow
+
+A separated-cell Colab notebook is maintained in the repository:
+
+[`notebooks/MedFM_Bench_Colab.ipynb`](notebooks/MedFM_Bench_Colab.ipynb) · [Open directly in Google Colab](https://colab.research.google.com/github/ZahraAlipour703/MedFM-Bench/blob/master/notebooks/MedFM_Bench_Colab.ipynb)
+
+The notebook:
+1. Checks the Colab CUDA runtime and clones/refreshes this GitHub repository.
+2. Installs only missing project dependencies while preserving Colab's CUDA-enabled PyTorch.
+3. Downloads the official MSD Task01 archive directly into the Colab runtime when the labelled training data is not already present.
+4. Verifies the archive MD5 before extracting only `imagesTr/`, `labelsTr/`, and `dataset.json`.
+5. Validates the 484 labelled cases and the fixed 387/48/49 patient partition.
+6. Runs preflight, then a five-epoch GPU pilot.
+7. Packages the configuration, CSV history, source commit, and checkpoints for download.
+
+No Google Drive mount or manual dataset upload is required. The BraTS data are not stored in GitHub.
+
+### Runtime persistence and resuming
+
+The training runner writes an atomic `latest_checkpoint.pt` after every completed epoch. It stores model, optimizer, scheduler, AMP scaler, early-stopping counters, history metadata, and random-number generator states. Rerunning the notebook's training cell with `--resume latest` continues from the most recently completed epoch in the current Colab filesystem.
+
+Colab's `/content` storage is temporary. If Colab resets or recycles the VM, files stored only there are lost. With the Drive-free workflow, download the result archive after training (the notebook's final cell). The notebook does not silently claim to resume checkpoints that no longer exist.
+
+For a manual run from a cloned repository:
+
+```bash
+python -m pip install -r requirements.txt
+python -m scripts.train --preflight
+python -m scripts.train --config configs/config.yaml
+```
+
+PyTorch is intentionally not pinned in `requirements.txt`; install a CPU/CUDA build appropriate for the target machine using the [official PyTorch installation selector](https://pytorch.org/get-started/locally/). Colab users should keep the CUDA-enabled PyTorch build provided by the runtime.
+
 ## Installation
 
 Use a Python environment with a PyTorch build compatible with your CUDA setup for full training.
@@ -142,13 +177,14 @@ Activate the environment:
 source .venv/bin/activate
 ```
 
-Install the pinned project requirements and the configuration dependency used by the training runner:
+Install the project dependencies:
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python -m pip install omegaconf
 ```
+
+Install PyTorch separately for the target CPU/CUDA environment before or alongside these packages.
 
 If you use a custom PyTorch/CUDA installation, make sure the installed PyTorch build is compatible with your GPU driver and CUDA environment.
 
