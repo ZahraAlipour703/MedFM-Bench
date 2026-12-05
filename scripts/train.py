@@ -23,6 +23,7 @@ from src.engine.trainer import (
     validate_full_volume,
 )
 from src.registry import MODELS
+from src.models import build_unet3d  # Import registers the unet3d builder.
 from src.transforms import (
     zscore_normalize,
     normalize_label,
