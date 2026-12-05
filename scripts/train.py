@@ -460,9 +460,16 @@ def run_training(cfg, repo_root, resume_value=None):
     for epoch in range(start_epoch, int(cfg.training.epochs) + 1):
         start_time = time.time()
 
+        progress_loader = tqdm(
+            train_loader,
+            desc=f"Epoch {epoch}/{int(cfg.training.epochs)}",
+            unit="patch",
+            dynamic_ncols=True,
+            leave=True,
+        )
         train_result = train_one_epoch(
             model=model,
-            loader=train_loader,
+            loader=progress_loader,
             optimizer=optimizer,
             criterion=criterion,
             device=device,
