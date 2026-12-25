@@ -143,7 +143,7 @@ No Google Drive mount or manual dataset upload is required. The BraTS data are n
 
 The training runner writes an atomic `latest_checkpoint.pt` after every completed epoch. It stores model, optimizer, scheduler, AMP scaler, early-stopping counters, history metadata, and random-number generator states. Rerunning the notebook's training cell with `--resume latest` continues from the most recently completed epoch in the current Colab filesystem.
 
-Colab's `/content` storage is temporary. If Colab resets or recycles the VM, files stored only there are lost. With the Drive-free workflow, download the result archive after training (the notebook's final cell). The notebook does not silently claim to resume checkpoints that no longer exist.
+Colab's `/content` storage is temporary. If Colab resets or recycles the VM, files stored only there are lost. With the Drive-free workflow, download the result archive after training (the notebook's final cell). The notebook does not silently claim to resume checkpoints that no longer exist. Before restoring a checkpoint, the runner also compares the current configuration with the configuration saved for that run. It refuses a resume if the data split, model, optimizer, or validation settings changed; only keeping or increasing `training.epochs` is allowed.
 
 For a manual run from a cloned repository:
 
