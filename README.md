@@ -128,6 +128,8 @@ A separated-cell Colab notebook is maintained in the repository:
 
 [`notebooks/MedFM_Bench_Colab.ipynb`](notebooks/MedFM_Bench_Colab.ipynb) · [Open directly in Google Colab](https://colab.research.google.com/github/ZahraAlipour703/MedFM-Bench/blob/master/notebooks/MedFM_Bench_Colab.ipynb)
 
+A separate [50-epoch continuation notebook](notebooks/MedFM_Bench_Colab_50Epoch.ipynb) resumes the completed five-epoch checkpoint. It reuses a checkpoint in the current Colab runtime or restores the previously downloaded results ZIP after a runtime reset; the MRI dataset is still downloaded directly from the official source.
+
 The notebook:
 1. Checks the Colab CUDA runtime and clones/refreshes this GitHub repository.
 2. Installs only missing project dependencies while preserving Colab's CUDA-enabled PyTorch.
